@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "source": "Compiled from NIHSA Annual Flood Outlook, Lagos State geospatial flood-vulnerability studies, and documented flood-hotspot reporting. Elevation and risk factors reflect public-domain findings; see README for sources.",
+    "elevation_note": "avg_elevation_m derived from reported LGA elevations (Alimosho ~77m highest, Lagos Island lowest).",
+    "scales": "All *_score fields are 0-1. Higher drainage_quality = better drainage. Higher values of lagoon_ocean_proximity, historical_flood_frequency, terrain_lowlying, imperviousness = MORE flood-prone."
+  },
+  "lgas": [
+    {
+      "name": "Agege",
+      "lat": 6.6155, "lon": 3.3210,
+      "avg_elevation_m": 65, "min_elevation_m": 40,
+      "drainage_quality": 0.45, "lagoon_ocean_proximity": 0.05,
+      "historical_flood_frequency": 0.35, "terrain_lowlying": 0.30,
+      "imperviousness": 0.80, "population_density": 0.90,
+      "base_risk": "moderate",
+      "hotspots": ["Oko-Oba", "Dopemu", "Iju Road"]
+    },
+    {
+      "name": "Ajeromi-Ifelodun",
+      "lat": 6.4667, "lon": 3.3333,
+      "avg_elevation_m": 8, "min_elevation_m": 1,
+      "drainage_quality": 0.20, "lagoon_ocean_proximity": 0.70,
+      "historical_flood_frequency": 0.75, "terrain_lowlying": 0.85,
+      "imperviousness": 0.88, "population_density": 0.98,
+      "base_risk": "high",
+      "hotspots": ["Ajegunle", "Amukoko", "Tolu", "Wilmer"]
+    },
+    {
+      "name": "Alimosho",
+      "lat": 6.6000, "lon": 3.2833,
+      "avg_elevation_m": 77, "min_elevation_m": 30,
+      "drainage_quality": 0.40, "lagoon_ocean_proximity": 0.05,
+      "historical_flood_frequency": 0.50, "terrain_lowlying": 0.45,
+      "imperviousness": 0.78, "population_density": 0.95,
+      "base_risk": "moderate",
+      "hotspots": ["Ipaja", "Ayobo", "Egbeda", "Akowonjo", "Idimu"]
+    },
+    {
+      "name": "Amuwo-Odofin",
+      "lat": 6.4500, "lon": 3.2833,
+      "avg_elevation_m": 5, "min_elevation_m": 0,
+      "drainage_quality": 0.35, "lagoon_ocean_proximity": 0.75,
+      "historical_flood_frequency": 0.78, "terrain_lowlying": 0.88,
+      "imperviousness": 0.70, "population_density": 0.72,
+      "base_risk": "high",
+      "hotspots": ["Festac Town", "Mile 2", "Satellite Town", "Amuwo"]
+    },
+    {
+      "name": "Apapa",
+      "lat": 6.4500, "lon": 3.3667,
+      "avg_elevation_m": 4, "min_elevation_m": 0,
+      "drainage_quality": 0.25, "lagoon_ocean_proximity": 0.80,
+      "historical_flood_frequency": 0.80, "terrain_lowlying": 0.90,
+      "imperviousness": 0.85, "population_density": 0.70,
+      "base_risk": "high",
+      "hotspots": ["Apapa Wharf", "Ijora", "Tin Can", "Liverpool Road"]
+    },
+    {
+      "name": "Badagry",
+      "lat": 6.4318, "lon": 2.8876,
+      "avg_elevation_m": 3, "min_elevation_m": 0,
+      "drainage_quality": 0.30, "lagoon_ocean_proximity": 0.90,
+      "historical_flood_frequency": 0.82, "terrain_lowlying": 0.92,
+      "imperviousness": 0.35, "population_density": 0.40,
+      "base_risk": "high",
+      "hotspots": ["Ajara", "Topo", "Whispering Palms", "Seme"]
+    },
+    {
+      "name": "Epe",
+      "lat": 6.5833, "lon": 3.9833,
+      "avg_elevation_m": 12, "min_elevation_m": 0,
+      "drainage_quality": 0.35, "lagoon_ocean_proximity": 0.88,
+      "historical_flood_frequency": 0.80, "terrain_lowlying": 0.85,
+      "imperviousness": 0.30, "population_density": 0.35,
+      "base_risk": "high",
+      "hotspots": ["Epe Town", "Ejinrin", "Poka", "Agbowa"]
+    },
+    {
+      "name": "Eti-Osa",
+      "lat": 6.4500, "lon": 3.5500,
+      "avg_elevation_m": 3, "min_elevation_m": 0,
+      "drainage_quality": 0.40, "lagoon_ocean_proximity": 0.95,
+      "historical_flood_frequency": 0.85, "terrain_lowlying": 0.90,
+      "imperviousness": 0.75, "population_density": 0.65,
+      "base_risk": "high",
+      "hotspots": ["Victoria Island", "Lekki Phase 1", "Ajah", "Ikoyi", "Chevron Drive"]
+    },
+    {
+      "name": "Ibeju-Lekki",
+      "lat": 6.4333, "lon": 3.8500,
+      "avg_elevation_m": 6, "min_elevation_m": 0,
+      "drainage_quality": 0.30, "lagoon_ocean_proximity": 0.92,
+      "historical_flood_frequency": 0.78, "terrain_lowlying": 0.88,
+      "imperviousness": 0.45, "population_density": 0.40,
+      "base_risk": "high",
+      "hotspots": ["Awoyaya", "Lakowe", "Eleko", "Dangote Refinery axis"]
+    },
+    {
+      "name": "Ifako-Ijaiye",
+      "lat": 6.6500, "lon": 3.3000,
+      "avg_elevation_m": 76, "min_elevation_m": 35,
+      "drainage_quality": 0.45, "lagoon_ocean_proximity": 0.05,
+      "historical_flood_frequency": 0.35, "terrain_lowlying": 0.30,
+      "imperviousness": 0.72, "population_density": 0.85,
+      "base_risk": "moderate",
+      "hotspots": ["Ifako", "Ijaiye", "Ojokoro", "Fagba"]
+    },
+    {
+      "name": "Ikeja",
+      "lat": 6.6018, "lon": 3.3515,
+      "avg_elevation_m": 68, "min_elevation_m": 30,
+      "drainage_quality": 0.55, "lagoon_ocean_proximity": 0.05,
+      "historical_flood_frequency": 0.45, "terrain_lowlying": 0.35,
+      "imperviousness": 0.82, "population_density": 0.80,
+      "base_risk": "moderate",
+      "hotspots": ["Allen Avenue", "Toyin Street", "Opebi", "Oregun", "Ogba"]
+    },
+    {
+      "name": "Ikorodu",
+      "lat": 6.6194, "lon": 3.5105,
+      "avg_elevation_m": 70, "min_elevation_m": 2,
+      "drainage_quality": 0.35, "lagoon_ocean_proximity": 0.72,
+      "historical_flood_frequency": 0.85, "terrain_lowlying": 0.70,
+      "imperviousness": 0.55, "population_density": 0.70,
+      "base_risk": "high",
+      "hotspots": ["Owode-Onirin", "Agiliti", "Ijede", "Igbogbo", "Owutu", "Isawo"]
+    },
+    {
+      "name": "Kosofe",
+      "lat": 6.5500, "lon": 3.4000,
+      "avg_elevation_m": 15, "min_elevation_m": 1,
+      "drainage_quality": 0.30, "lagoon_ocean_proximity": 0.68,
+      "historical_flood_frequency": 0.88, "terrain_lowlying": 0.82,
+      "imperviousness": 0.80, "population_density": 0.85,
+      "base_risk": "high",
+      "hotspots": ["Mile 12", "Ketu", "Ojota", "Owode", "Agboyi", "Isheri"]
+    },
+    {
+      "name": "Lagos Island",
+      "lat": 6.4550, "lon": 3.4060,
+      "avg_elevation_m": 2, "min_elevation_m": 0,
+      "drainage_quality": 0.30, "lagoon_ocean_proximity": 0.90,
+      "historical_flood_frequency": 0.80, "terrain_lowlying": 0.92,
+      "imperviousness": 0.90, "population_density": 0.92,
+      "base_risk": "high",
+      "hotspots": ["Marina", "Idumota", "Balogun", "Lagos Island CBD"]
+    },
+    {
+      "name": "Lagos Mainland",
+      "lat": 6.5000, "lon": 3.3833,
+      "avg_elevation_m": 10, "min_elevation_m": 1,
+      "drainage_quality": 0.35, "lagoon_ocean_proximity": 0.78,
+      "historical_flood_frequency": 0.75, "terrain_lowlying": 0.80,
+      "imperviousness": 0.85, "population_density": 0.90,
+      "base_risk": "high",
+      "hotspots": ["Ebute Metta", "Ijora", "Yaba", "Oyingbo", "Iddo"]
+    },
+    {
+      "name": "Mushin",
+      "lat": 6.5333, "lon": 3.3500,
+      "avg_elevation_m": 25, "min_elevation_m": 8,
+      "drainage_quality": 0.28, "lagoon_ocean_proximity": 0.20,
+      "historical_flood_frequency": 0.55, "terrain_lowlying": 0.45,
+      "imperviousness": 0.90, "population_density": 0.97,
+      "base_risk": "moderate",
+      "hotspots": ["Itire", "Idi-Oro", "Odi-Olowo", "Ladipo"]
+    },
+    {
+      "name": "Ojo",
+      "lat": 6.4600, "lon": 3.1700,
+      "avg_elevation_m": 6, "min_elevation_m": 0,
+      "drainage_quality": 0.30, "lagoon_ocean_proximity": 0.78,
+      "historical_flood_frequency": 0.76, "terrain_lowlying": 0.85,
+      "imperviousness": 0.60, "population_density": 0.75,
+      "base_risk": "high",
+      "hotspots": ["Ojo Town", "Alaba", "Iba", "Okokomaiko", "Volkswagen"]
+    },
+    {
+      "name": "Oshodi-Isolo",
+      "lat": 6.5500, "lon": 3.3167,
+      "avg_elevation_m": 30, "min_elevation_m": 10,
+      "drainage_quality": 0.35, "lagoon_ocean_proximity": 0.15,
+      "historical_flood_frequency": 0.55, "terrain_lowlying": 0.50,
+      "imperviousness": 0.88, "population_density": 0.92,
+      "base_risk": "moderate",
+      "hotspots": ["Oshodi", "Isolo", "Okota", "Ejigbo", "Mafoluku"]
+    },
+    {
+      "name": "Shomolu",
+      "lat": 6.5400, "lon": 3.3700,
+      "avg_elevation_m": 20, "min_elevation_m": 3,
+      "drainage_quality": 0.32, "lagoon_ocean_proximity": 0.35,
+      "historical_flood_frequency": 0.50, "terrain_lowlying": 0.48,
+      "imperviousness": 0.88, "population_density": 0.95,
+      "base_risk": "moderate",
+      "hotspots": ["Bariga", "Pedro", "Fola Agoro", "Akoka"]
+    },
+    {
+      "name": "Surulere",
+      "lat": 6.5000, "lon": 3.3500,
+      "avg_elevation_m": 18, "min_elevation_m": 3,
+      "drainage_quality": 0.33, "lagoon_ocean_proximity": 0.40,
+      "historical_flood_frequency": 0.70, "terrain_lowlying": 0.62,
+      "imperviousness": 0.90, "population_density": 0.93,
+      "base_risk": "high",
+      "hotspots": ["Aguda", "Adeniran Ogunsanya", "Ijeshatedo", "Lawanson", "Itire Road"]
+    }
+  ]
+}

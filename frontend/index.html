@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lagos Flood-Risk AI</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🌊</span>
+      <div>
+        <h1>Lagos Flood-Risk AI</h1>
+        <p>Flood risk · road-closure risk · safest route — across all 20 LGAs</p>
+      </div>
+    </div>
+    <div class="status" id="status">connecting…</div>
+  </header>
+
+  <!-- highest-risk zone banner -->
+  <div id="banner" class="banner">Loading current conditions…</div>
+
+  <main class="layout">
+    <section class="panel">
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab active" data-tab="risk">Flood risk</button>
+        <button class="tab" data-tab="route">Safe route</button>
+        <button class="tab" data-tab="closures">Closures</button>
+      </div>
+
+      <!-- RISK TAB -->
+      <div class="tabpane" id="tab-risk">
+        <form id="search-form" class="search">
+          <input id="search-input" type="text" autocomplete="off"
+                 placeholder="Road, area or LGA — e.g. Mile 12, Lekki, Kosofe" />
+          <button type="submit">Check</button>
+        </form>
+        <div class="hint">Try:
+          <button class="chip" data-q="Mile 12">Mile 12</button>
+          <button class="chip" data-q="Victoria Island">Victoria Island</button>
+          <button class="chip" data-q="Ajegunle">Ajegunle</button>
+        </div>
+        <div id="result" class="result hidden"></div>
+        <div class="ranking">
+          <h2>Live LGA ranking</h2>
+          <div id="ranking-list" class="ranking-list">Loading…</div>
+        </div>
+      </div>
+
+      <!-- ROUTE TAB -->
+      <div class="tabpane hidden" id="tab-route">
+        <p class="lead">Get the <b>safest</b> route — one that avoids roads likely to
+          flood or fail, not just the fastest.</p>
+        <form id="route-form" class="routeform">
+          <label>From
+            <select id="from-node"></select>
+          </label>
+          <label>To
+            <select id="to-node"></select>
+          </label>
+          <button type="submit">Find safe route</button>
+        </form>
+        <div id="route-result" class="result hidden"></div>
+      </div>
+
+      <!-- CLOSURES TAB -->
+      <div class="tabpane hidden" id="tab-closures">
+        <p class="lead">Roads at risk of closure right now — poor condition (low PCI)
+          meeting high flood risk.</p>
+        <div id="closure-list" class="closure-list">Loading…</div>
+      </div>
+    </section>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+      <div class="legend">
+        <span><i style="background:#dc2626"></i>High</span>
+        <span><i style="background:#f59e0b"></i>Medium</span>
+        <span><i style="background:#10b981"></i>Low</span>
+        <span class="sep"></span>
+        <span><b style="color:#38bdf8">━</b> Recommended</span>
+        <span><b style="color:#94a3b8">┈</b> Fastest</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Flood model: terrain/drainage susceptibility × live Open-Meteo rainfall · Closure: PCI × flood risk.</span>
+    <span>Guidance only — always follow LASEMA / NEMA official alerts.</span>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
