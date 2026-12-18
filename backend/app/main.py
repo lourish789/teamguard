@@ -202,6 +202,7 @@ async def risk(
         lga = repo.nearest(hit["lat"], hit["lon"])
         weather = await get_rainfall_features(hit["lat"], hit["lon"])
         result = predict_risk(lga, weather)
+        level, color = simple_level(result["risk_score"])
         return {
             "query": location,
             "lga": lga["name"],
@@ -211,6 +212,8 @@ async def risk(
             "flood_probability": result["flood_probability"],
             "risk_score": result["risk_score"],
             "risk_category": result["risk_category"],
+            "simple_level": level,
+            "color": color,
             "top_factors": result["top_factors"],
             "explanation": result["explanation"],
             "weather": weather,

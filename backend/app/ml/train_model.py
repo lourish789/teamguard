@@ -21,7 +21,8 @@ import json
 from pathlib import Path
 
 import numpy as np
-from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.inspection import permutation_importance
 from sklearn.metrics import classification_report, roc_auc_score
 from sklearn.model_selection import train_test_split
 import joblib
@@ -66,7 +67,10 @@ def sample_rainfall() -> dict:
     Mix of dry spells, ordinary rain and heavy/extreme events so the model sees
     the full range. Rain-day probability ~0.55 reflects wet-season conditions.
     """
-    if RNG.random() < 0.45:  # dry / trace
+    roll = RNG.random()
+    if roll < 0.15:  # fully dry day: Open-Meteo returns exact zeros all dry season
+        f24, p72, intensity = 0.0, 0.0, 0.0
+    elif roll < 0.45:  # dry / trace
         f24 = RNG.uniform(0, 3)
         p72 = RNG.uniform(0, 15)
         intensity = RNG.uniform(0, 2)
@@ -104,8 +108,15 @@ def main() -> None:
 
     X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0, stratify=y)
 
-    model = GradientBoostingClassifier(
-        n_estimators=200, max_depth=3, learning_rate=0.08, subsample=0.9, random_state=0
+    # Every feature can only raise flood risk (more rain, lower ground, worse
+    # drainage...). Enforcing that stops the trees from inventing high risk in
+    # sparsely sampled corners, e.g. 0 mm rain everywhere used to score ~95%.
+    model = HistGradientBoostingClassifier(
+        max_iter=200,
+        max_depth=3,
+        learning_rate=0.08,
+        monotonic_cst=[1] * len(FEATURE_ORDER),
+        random_state=0,
     )
     model.fit(X_tr, y_tr)
 
@@ -114,14 +125,17 @@ def main() -> None:
     print(f"[train] hold-out ROC-AUC = {auc:.4f}")
     print(classification_report(y_te, (proba >= 0.5).astype(int), digits=3))
 
+    perm = permutation_importance(
+        model, X_te, y_te, scoring="roc_auc", n_repeats=5, random_state=0
+    )
     importances = dict(
         sorted(
-            zip(FEATURE_ORDER, model.feature_importances_.round(4)),
+            zip(FEATURE_ORDER, perm.importances_mean.round(4)),
             key=lambda kv: kv[1],
             reverse=True,
         )
     )
-    print("[train] feature importances:")
+    print("[train] feature importances (permutation, drop in ROC-AUC):")
     for k, v in importances.items():
         print(f"        {k:28s} {v}")
 
