@@ -191,14 +191,16 @@ by terrain exactly as the literature describes — low-lying coastal LGAs highes
 high-ground LGAs lowest:
 
 ```
-87.6  Lagos Island     ...     67.7  Agege
-87.4  Badagry                  66.0  Ikeja
-87.1  Eti-Osa                  63.8  Ifako-Ijaiye
-87.1  Apapa                    61.0  Alimosho
+87.0  Eti-Osa          ...     60.1  Ikeja
+86.7  Apapa                    60.1  Agege
+86.3  Lagos Island             59.3  Alimosho
+86.3  Badagry                  55.7  Ifako-Ijaiye
 ```
 
-In **dry conditions** the same locations drop to *Low/Minimal* — rainfall gates
-the risk, susceptibility shapes it. Hold-out ROC-AUC ≈ 0.76 (labels are
+In **dry conditions** (0 mm, as Open-Meteo reports all dry season) every LGA
+drops to *Low/Minimal* — rainfall gates the risk, susceptibility shapes it. The
+model is monotonic-constrained: more rain, lower ground or worse drainage can
+only raise the score, never lower it. Hold-out ROC-AUC ≈ 0.75 (labels are
 Bernoulli-sampled, so flooding is intentionally modelled as probabilistic).
 
 ---
